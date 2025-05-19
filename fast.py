@@ -12,6 +12,7 @@ import io
 from typing import Optional
 import uvicorn
 import requests
+import gdown
 
 # Initialize FastAPI app
 app = FastAPI(title="Fruit Detection API",
@@ -83,17 +84,16 @@ def initialize_model(num_classes):
     
     return model
 
+
+
 def download_model(url, dest_path):
-    """Download model from URL"""
+    """Download model using gdown"""
     try:
         if not os.path.exists(dest_path):
-            response = requests.get(url, stream=True)
-            response.raise_for_status()  # Throw error for bad status codes
-            with open(dest_path, 'wb') as f:
-                for chunk in response.iter_content(chunk_size=8192):
-                    f.write(chunk)
-    except requests.RequestException as e:
+            gdown.download(url, dest_path, quiet=False)
+    except Exception as e:
         raise Exception(f"Failed to download model from {url}: {str(e)}")
+
 
 def load_model():
     """Load the trained model"""
@@ -101,7 +101,7 @@ def load_model():
     if model is None:
         num_classes = len(FRUIT_PROPERTIES) + 1
         model = initialize_model(num_classes)
-        model_url = "https://drive.google.com/uc?export=download&id=15cko_-mSJQTi0SxMSRuYyPVqvaLOlhB0"  # Replace with actual URL
+        model_url = "https://drive.google.com/uc?id=15cko_-mSJQTi0SxMSRuYyPVqvaLOlhB0"
         download_model(model_url, MODEL_PATH)
         if not os.path.exists(MODEL_PATH):
             raise Exception(f"Model file not found at {MODEL_PATH}. Ensure the model URL is correct.")
