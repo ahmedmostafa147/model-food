@@ -1,9 +1,8 @@
-
-fastapi==0.105.0
-uvicorn==0.24.0
-pydantic==2.5.2
-torch==2.1.0
-torchvision==0.16.0
-pillow==10.1.0
-python-multipart==0.0.6
-numpy==1.26
+fastapi==0.115.0
+uvicorn==0.30.6
+torch==2.4.1
+torchvision==0.19.1
+pandas==2.2.2
+pillow==10.4.0
+numpy==1.26.4
+requests==2.32.3
