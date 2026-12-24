@@ -1,19 +1,23 @@
-# 🍕 Food Classification Model
+# 🍓 Fruit Calorie Model
 
-> Training notebook and API for classifying food images.
+> Training notebook and first API for detecting fruit and estimating calories from one photo.
 
-## Features
-- Training and evaluation in `model.ipynb`
-- FastAPI endpoint for predictions (`fast.py`)
+## What it does
+- Faster R-CNN detection
+- Nutrition data for apple, banana, mango, orange, raspberry and strawberry
+- Estimates volume, then weight, then calories
+- Training in `model.ipynb`, API in `fast.py` (`POST /predict`)
 
-## Tech
-Python · PyTorch · torchvision · FastAPI
+## Built with
+Python · PyTorch / torchvision · FastAPI
 
 ## Run it
 ```bash
 pip install -r requirements.txt
 uvicorn fast:app --reload
 ```
+
+The API needs the trained weights file `fasterrcnn_fruit_model.pth`, which the notebook produces.
 
 ---
 Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
