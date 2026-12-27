@@ -2,6 +2,8 @@
 
 > Training notebook and first API for detecting fruit and estimating calories from one photo.
 
+**Archived.** The current API and the training notebook are in [food-model-](https://github.com/ahmedmostafa147/food-model-).
+
 ## What it does
 - Faster R-CNN detection
 - Nutrition data for apple, banana, mango, orange, raspberry and strawberry
