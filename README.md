@@ -20,4 +20,4 @@ uvicorn fast:app --reload
 The API needs the trained weights file `fasterrcnn_fruit_model.pth`, which the notebook produces.
 
 ---
-Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
+Built by [Ahmed Mustafa](https://github.com/ahmedmostafa147)
